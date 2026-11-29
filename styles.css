@@ -668,6 +668,10 @@ main { position: relative; z-index: 1; }
 .lg-plot { --lg-left: calc(30% + 18px); --lg-right: calc(9.5em + 18px); }
 .lg-plot > .lg-grid { left: calc(var(--lg-left) + (100% - var(--lg-left) - var(--lg-right)) * var(--at)); }
 .lg-plain .lg-track, .lg-plot.plain .lg-track { background: linear-gradient(to right, color-mix(in srgb, var(--ark-ink) 55%, transparent) 0 1px, transparent 1px); }
+.lg-archive { margin-top: 28px; }
+.lg-archive summary { color: var(--ark-green); cursor: pointer; padding: 6px 0; font-size: 13px; }
+.lg-archive > p { font-size: 13px; color: var(--ink-3); margin: 6px 0 10px; }
+.lg-archive .lg-plot { opacity: .8; }
 .lg-table { margin-top: 40px; font-size: 13px; }
 .lg-table summary { color: var(--ark-green); cursor: pointer; padding: 6px 0; font-size: 13px; }
 .lg-table table { border-collapse: collapse; width: 100%; min-width: 720px; margin-top: 10px; }
