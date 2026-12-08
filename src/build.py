@@ -124,6 +124,7 @@ for out, (name, title, desc, key) in PAGES.items():
 <link rel="preload" as="image" href="assets/{name}.night.small.webp">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <div id="arkaya-site">
