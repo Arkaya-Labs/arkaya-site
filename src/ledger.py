@@ -62,6 +62,30 @@ AGENT = [  # wrong tool chosen over 200 prompts, lower is better
 ]
 
 
+# Where each row's method, commands and raw data are: a write-up in the Larch repository, pinned to a commit
+# so the link keeps working. Keyed by (date, the engine named on the row); a row with no entry has no write-up
+# in the repository and shows a dash.
+RESULTS = "https://github.com/Arkaya-Labs/Larch/blob/1ad15c788bb786038714ea6f8f4d9f38988f2a33/bench/results/"
+RESULTS_DIR = "https://github.com/Arkaya-Labs/Larch/tree/dev/bench/results"
+SOURCES = {
+    ("9 Oct 2026", "llama.cpp"): "mac-m1-metal-perf.md",
+    ("17 Oct 2026", "llama.cpp"): "final-sweep-2026-10-17.md",
+    ("17 Oct 2026", None): "final-sweep-2026-10-17.md",
+    ("17 Oct 2026", "Ollama 0.40.1"): "final-sweep-2026-10-17.md",
+    ("23 Oct 2026", "vLLM, AWQ weights"): "vllm-5070ti-2026-10-23.md",
+    ("25 Nov 2026", "llama.cpp b12723"): "fresh-sweep-2026-11-25.md",
+    ("25 Nov 2026", "Ollama 0.40.18"): "fresh-sweep-2026-11-25.md",
+    ("25 Nov 2026", "vLLM 0.34.0, AWQ weights"): "fresh-sweep-2026-11-25.md",
+    ("27 Nov 2026", "llama.cpp b12723"): "35b-all-chats-2026-11-27.md",
+    ("28 Nov 2026", "llama.cpp b12723, same file"): "35b-moe-kernel-2026-11-28.md",
+}
+
+
+def source(date, vs):
+    f = SOURCES.get((date, vs))
+    return f'<a href="{RESULTS}{f}">{escape(f)}</a>' if f else "—"
+
+
 def pos(v):  # percent along the track, 0..100
     v = max(-AXIS, min(AXIS, v))
     return 50 + v / AXIS * 50
@@ -111,11 +135,11 @@ def agent_rows():
 
 def table():
     """The same numbers as a plain table, for anyone who wants them exactly (and for screen readers)."""
-    r = ['<table><thead><tr><th>Date</th><th>Measured</th><th>Against</th><th>Result</th><th>Machine</th></tr></thead><tbody>']
+    r = ['<table><thead><tr><th>Date</th><th>Measured</th><th>Against</th><th>Result</th><th>Machine</th><th>Write-up</th></tr></thead><tbody>']
     for date, what, vs, machine, lo, hi, label, _ in ENGINE + ARCHIVE:
-        r.append(f'<tr><td>{date}</td><td>{escape(what)}</td><td>{escape(vs or "—")}</td><td>{escape(label)}</td><td>{escape(machine)}</td></tr>')
+        r.append(f'<tr><td>{date}</td><td>{escape(what)}</td><td>{escape(vs or "—")}</td><td>{escape(label)}</td><td>{escape(machine)}</td><td>{source(date, vs)}</td></tr>')
     for date, model, machine, v in AGENT:
-        r.append(f'<tr><td>{date}</td><td>Wrong tool chosen, 200 prompts, {escape(model)}</td><td>—</td><td>{v:g} %</td><td>{machine}</td></tr>')
+        r.append(f'<tr><td>{date}</td><td>Wrong tool chosen, 200 prompts, {escape(model)}</td><td>—</td><td>{v:g} %</td><td>{machine}</td><td>—</td></tr>')
     r.append('</tbody></table>')
     return "".join(r)
 
@@ -127,7 +151,7 @@ def ledger():
   <div class="ark-head">
     <div class="ark-eyebrow">EVERY PUBLISHED NUMBER</div>
     <h2 id="ledger-title">All benchmark results</h2>
-    <p class="lede">Every result we've published against llama.cpp, Ollama, vLLM and MLX, on consumer hardware. A row says so when the other engine used different weights. Results where Larch is slower are included, and published numbers are never edited.</p>
+    <p class="lede">Every result we've published against llama.cpp, Ollama, vLLM and MLX, on consumer hardware. A row says so when the other engine used different weights. Results where Larch is slower are included, and published numbers are never edited. The method, commands and raw data are in the <a href="{RESULTS_DIR}">Larch repository</a>, and the table below links each row to its write-up.</p>
   </div>
   <div class="lg">
     <div class="lg-group">
