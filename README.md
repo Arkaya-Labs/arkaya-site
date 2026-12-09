@@ -72,9 +72,9 @@ HTML directly also works, but the next build overwrites it.
 - Release-notes signup: set `data-endpoint` on `<form id="signup">` in `src/pages/projects.html` (Buttondown,
   Formspree, or your own URL). It posts JSON `{email}`. Until then it says release notes are not set up yet and
   points people to GitHub.
-- Vercel Speed Insights: every page loads `/_vercel/speed-insights/script.js` (in the `<head>` block of
-  `src/build.py`). Vercel serves that path only once Speed Insights is enabled for the project in the dashboard;
-  until then, and when serving locally, it is a harmless 404.
+- Vercel Speed Insights and Web Analytics: every page loads `/_vercel/speed-insights/script.js` and
+  `/_vercel/insights/script.js` (in the `<head>` block of `src/build.py`). Vercel serves each path only once that
+  feature is enabled for the project in the dashboard; until then, and when serving locally, it is a harmless 404.
 - Backdrop strength: `WASH` in `site.js` (default .73, so ~27% of the painting shows through).
 - The ledger: edit the lists at the top of `src/ledger.py`, then rebuild. Engine rows are drawn as the difference
   from the engine named on the row (right of centre = better), on one shared −60 % to +60 % axis; anything bigger is

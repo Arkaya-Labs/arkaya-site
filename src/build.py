@@ -125,6 +125,7 @@ for out, (name, title, desc, key) in PAGES.items():
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div id="arkaya-site">
